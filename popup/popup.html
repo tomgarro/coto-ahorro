@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Coto Ahorro</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <img class="logo" src="../icons/icon48.png" alt="">
+    <div class="title">
+      <h1>Coto Ahorro</h1>
+      <p id="sub">Cargando…</p>
+    </div>
+    <button id="refresh" class="icon-btn" title="Actualizar precios de mi lista" aria-label="Actualizar precios de mi lista">
+      <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>
+    </button>
+    <div class="progress" id="progress"><i></i></div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="lista" class="on">Mi lista <span id="n-lista"></span></button>
+    <button role="tab" data-tab="opor">Oportunidades <span id="n-opor"></span></button>
+    <button role="tab" data-tab="ajustes">Ajustes</button>
+    <i class="tab-ind"></i>
+  </nav>
+
+  <main>
+    <section id="t-lista" class="pane on"></section>
+    <section id="t-opor" class="pane"></section>
+    <section id="t-ajustes" class="pane">
+      <div class="card">
+        <label class="setting"><span>Modo debug<small>Logs en la consola (F12)</small></span>
+          <span class="toggle"><input type="checkbox" id="debug-toggle"><i></i></span></label>
+        <label class="setting"><span>Extras<small>Funciones experimentales del sorter</small></span>
+          <span class="toggle"><input type="checkbox" id="extras-toggle"><i></i></span></label>
+      </div>
+      <div class="card">
+        <h3>Tus datos</h3>
+        <p class="muted" id="data-stats">—</p>
+        <p class="muted small">Todo queda en este navegador. Nada se manda a ningún servidor.</p>
+        <div class="btns">
+          <button class="btn" id="export">Exportar backup</button>
+          <label class="btn">Importar<input type="file" id="import" accept=".json,application/json" hidden></label>
+          <button class="btn danger" id="wipe">Borrar historial</button>
+        </div>
+        <p class="muted small" id="data-msg" role="status"></p>
+      </div>
+      <p class="credit">Basada en <a href="https://github.com/Facunchos/sorter-coto" target="_blank" rel="noopener">Coto Sorter</a> de Facunchos · v<span id="ver"></span></p>
+    </section>
+  </main>
+
+  <script src="../src/historial.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

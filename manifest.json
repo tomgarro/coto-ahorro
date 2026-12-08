@@ -1,0 +1,75 @@
+{
+  "manifest_version": 3,
+  "name": "Coto Ahorro",
+  "version": "5.0.0",
+  "description": "Precio real por kilo/litro, historial de precios para detectar ofertas truchas y tu lista de compras habitual. Basada en Coto Sorter.",
+  "permissions": [
+    "storage",
+    "unlimitedStorage"
+  ],
+  "optional_host_permissions": [
+    "https://www.carrefour.com.ar/*",
+    "https://diaonline.supermercadosdia.com.ar/*"
+  ],
+  "background": {
+    "service_worker": "bg.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.coto.com.ar/*",
+        "https://www.cotodigital.com.ar/*"
+      ],
+      "js": [
+        "src/utils.js",
+        "src/promoUtils.js",
+        "src/priceUtils.js",
+        "src/logger.js",
+        "src/historial.js",
+        "src/ahorroUI.js",
+        "src/badges.js",
+        "src/sorter.js",
+        "src/api.js",
+        "src/revista.js",
+        "src/vistaLigera.js",
+        "src/opiniones.js",
+        "src/priceCompare.js",
+        "src/comparePrep.js",
+        "src/ui.js",
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Coto Ahorro — mi lista"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "coto-ahorro@tomgarro",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "host_permissions": [
+    "https://ac.cnstrc.com/*"
+  ]
+}
