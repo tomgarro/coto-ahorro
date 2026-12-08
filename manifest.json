@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Coto Ahorro",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "Precio real por kilo/litro, historial de precios para detectar ofertas truchas y tu lista de compras habitual. Basada en Coto Sorter.",
   "permissions": [
     "storage",

@@ -178,7 +178,7 @@ window.CotoSorter.ui = (function () {
 
     const title = document.createElement("span");
     title.className = "coto-sorter-title";
-    title.textContent = "Coto Sorter";
+    title.textContent = "Coto Ahorro";
 
     const minimizeBtn = document.createElement("button");
     minimizeBtn.className = "coto-sorter-minimize";
@@ -201,7 +201,7 @@ window.CotoSorter.ui = (function () {
     wrap.className = "coto-sorter-generate-wrap";
 
     btnOrdenar = document.createElement("button");
-    btnOrdenar.className = "coto-sorter-btn coto-sorter-extra";
+    btnOrdenar.className = "coto-sorter-btn";
     btnOrdenar.textContent = "Ordenar";
     btnOrdenar.title = "Elegir criterio de ordenamiento";
 
